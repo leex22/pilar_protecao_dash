@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pilar Proteção – Rodada 03: Acompanhamento</title>
+<style>
+.pp{position:relative;background:#fcf8f4;color:#121a1a;font-family:Arial,Helvetica,sans-serif;padding:24px 20px 32px 34px;line-height:1.45;font-size:16px;min-height:100%}
+.pp *{box-sizing:border-box}
+.pp .thread{position:absolute;left:0;top:0;bottom:0;width:10px;background:linear-gradient(to bottom,#2a5eec 0 22%,#914a22 22% 34%,#2a5eec 34% 58%,#fb513a 58% 67%,#2a5eec 67% 84%,#235339 84% 100%)}
+.pp h1{font-size:28px;font-weight:800;color:#11265e;margin:0 0 6px;line-height:1.15}
+.pp h2{font-size:20px;font-weight:800;color:#11265e;margin:0 0 4px}
+.pp .lead{font-size:17px;margin:0 0 6px;max-width:900px}
+.pp .sub{color:#494f61;font-size:14px;margin:0 0 20px}
+.pp .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 28px}
+.pp .tile{background:#fff;border:1px solid #d2d5df;border-radius:10px;padding:14px 16px}
+.pp .tile .lb{font-size:13px;color:#494f61;margin:0 0 4px}
+.pp .tile .v{font-size:32px;font-weight:800;color:#11265e;font-variant-numeric:tabular-nums;line-height:1.1}
+.pp .tile .n{font-size:13px;color:#494f61;margin-top:2px}
+.pp .tile.k1 .v{color:#2a5eec}
+.pp section.card{background:#fff;border:1px solid #d2d5df;border-radius:10px;padding:18px 18px 14px;margin:0 0 24px}
+.pp .hint{font-size:14px;color:#494f61;margin:0 0 14px}
+.pp .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;margin:0 0 14px}
+.pp .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.pp .c-fin{background:#2a5eec}.pp .c-and{background:#fdb518}.pp .c-par{background:#7c8399}
+.pp .brow{display:grid;grid-template-columns:minmax(120px,210px) 1fr 56px;gap:4px 14px;align-items:center;padding:8px 0;border-top:1px solid #eae4df}
+.pp .brow:first-child{border-top:0}
+.pp .brow .nm{font-weight:700;color:#11265e;font-size:15px}
+.pp .track{display:flex;height:22px;border-radius:5px;overflow:hidden;background:#eae4df}
+.pp .track span{display:block;height:100%}
+.pp .brow .pc{font-weight:800;font-size:18px;text-align:right;font-variant-numeric:tabular-nums;color:#11265e}
+.pp .brow .ct{grid-column:2 / 4;font-size:13px;color:#494f61}
+.pp .brow .ct b{color:#121a1a;font-variant-numeric:tabular-nums}
+.pp .stg{padding:10px 0;border-top:1px solid #eae4df}
+.pp .stg:first-child{border-top:0}
+.pp .stg .hd{font-weight:700;color:#11265e;margin-bottom:6px}
+.pp .stg .hd b{font-variant-numeric:tabular-nums}
+.pp .chips{display:flex;flex-wrap:wrap;gap:6px}
+.pp .chip{background:#aabff7;color:#11265e;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700}
+.pp .filters{display:flex;flex-wrap:wrap;gap:10px 16px;margin:0 0 12px;font-size:14px}
+.pp .filters label{display:flex;gap:6px;align-items:center;color:#494f61}
+.pp .wrap{overflow-x:auto;border:1px solid #d2d5df;border-radius:8px}
+.pp table{border-collapse:collapse;width:100%;min-width:980px;font-size:13px}
+.pp th{background:#11265e;color:#fff;text-align:left;padding:8px 8px;font-weight:700;vertical-align:bottom}
+.pp td{padding:7px 8px;border-top:1px solid #eae4df;vertical-align:top}
+.pp tbody tr:nth-child(even) td{background:#fcf8f4}
+.pp td.st{white-space:nowrap;font-weight:700}
+.pp td.st::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.pp td.s-fin::before{background:#2a5eec}
+.pp td.s-and::before{background:#fdb518}
+.pp td.s-nao::before{background:#fff;border:2px solid #7c8399}
+.pp td.obs{max-width:340px;color:#494f61;cursor:pointer}
+.pp td.obs.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pp td.sit{font-weight:700;white-space:nowrap}
+.pp .foot{font-size:12px;color:#494f61;margin-top:8px}
+.pp .empty{padding:14px;color:#494f61}
+@media (max-width:520px){.pp{padding:18px 12px 24px 24px}.pp h1{font-size:23px}.pp .brow{grid-template-columns:1fr 56px}.pp .brow .nm{grid-column:1 / 2}.pp .brow .track,.pp .brow .ct{grid-column:1 / 3}.pp .brow .pc{grid-row:1;grid-column:2}}
+
+html,body{margin:0;background:#fcf8f4}
+.pp .dash-select{font:inherit;font-size:14px;padding:5px 8px;border:1px solid #7c8399;border-radius:6px;background:#fff;color:#121a1a}
+.pp .dash-select:focus-visible,.pp td.obs:focus-visible{outline:3px solid #2a5eec;outline-offset:2px}
+.pp .wrap{background:#fff}
+.pp .toolbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 22px;padding:12px 14px;background:#fff;border:1px solid #d2d5df;border-radius:10px}
+.pp .btn{font:inherit;font-size:14px;font-weight:700;background:#2a5eec;color:#fff;border:2px solid #2a5eec;border-radius:8px;padding:8px 16px;cursor:pointer}
+.pp .btn:hover{background:#1d42a5;border-color:#1d42a5}
+.pp .btn.sec{background:#fff;color:#2a5eec}
+.pp .btn:focus-visible{outline:3px solid #fdb518;outline-offset:2px}
+.pp .upmsg{font-size:13px;color:#494f61;flex:1 1 240px}
+.pp .upmsg.err{color:#a50f25;font-weight:700}
+</style>
+</head>
+<body>
+
+<div class="pp" lang="pt-BR">
+<div class="thread" aria-hidden="true"></div>
+<h1 id="titulo">Pilar Proteção · Rodada 03</h1>
+<p class="lead" id="resumo">
+<b data-draw="k_conc" data-source="kpis" data-field="concluidas" data-row="0">—</b> de
+<b data-draw="k_tot" data-source="kpis" data-field="total" data-row="0">—</b> igrejas (<b data-draw="k_pct" data-source="kpis" data-field="pct_concl" data-row="0">—</b>%) concluíram as 6 etapas;
+<b data-draw="k_and" data-source="kpis" data-field="andamento" data-row="0">—</b> seguem em andamento e
+<b data-draw="k_par" data-source="kpis" data-field="parada" data-row="0">—</b> está parada.
+A etapa com mais igrejas travadas é <b data-draw="top_etapa" data-source="gargalo" data-field="etapa_atual" data-row="0">—</b>.
+</p>
+<p class="lead" id="resumo2">Facilitador(a) com mais igrejas pendentes: <b data-draw="top_fac" data-source="fac" data-field="facilitador" data-row="0">—</b> (<b data-draw="top_fac_n" data-source="fac" data-field="pendentes" data-row="0">—</b> de <b data-draw="top_fac_t" data-source="fac" data-field="total" data-row="0">—</b>).</p>
+<p class="sub">Fonte: planilha de acompanhamento da Rodada 03 (status de cada igreja em cada etapa). <span id="base_info">Posição de 17/12/2026.</span> Igreja "concluída" = as 6 etapas finalizadas.</p>
+
+<div class="toolbar">
+<button type="button" class="btn" id="up_btn">Carregar nova base (.xlsx)</button>
+<button type="button" class="btn sec" id="up_reset" hidden>Voltar à base original</button>
+<input type="file" id="up_file" accept=".xlsx" hidden>
+<span class="upmsg" id="up_msg" role="status" aria-live="polite">Use a mesma planilha de acompanhamento (aba "Report"). O arquivo é lido no seu navegador e não é enviado a nenhum servidor.</span>
+</div>
+<div class="tiles" id="tiles">
+ <div class="tile"><p class="lb">Igrejas acompanhadas</p><div class="v" data-draw="t_tot" data-source="kpis" data-field="total" data-row="0">—</div></div>
+ <div class="tile k1"><p class="lb">Concluídas</p><div class="v" data-draw="t_conc" data-source="kpis" data-field="concluidas" data-row="0">—</div><div class="n"><span data-draw="t_conc_p" data-source="kpis" data-field="pct_concl" data-row="0">—</span>% do total</div></div>
+ <div class="tile"><p class="lb">Em andamento</p><div class="v" data-draw="t_and" data-source="kpis" data-field="andamento" data-row="0">—</div><div class="n"><span data-draw="t_and_p" data-source="kpis" data-field="pct_and" data-row="0">—</span>% do total</div></div>
+ <div class="tile"><p class="lb">Paradas / não iniciadas</p><div class="v" data-draw="t_par" data-source="kpis" data-field="parada" data-row="0">—</div></div>
+ <div class="tile"><p class="lb">Etapas concluídas (média)</p><div class="v"><span data-draw="t_med" data-source="kpis" data-field="media_pct" data-row="0">—</span>%</div><div class="n">média das 6 etapas por igreja</div></div>
+</div>
+
+<section class="card" id="sec-etapas" data-embeddable>
+<h2>Andamento por etapa</h2>
+<p class="hint">Quantas igrejas já finalizaram cada etapa do processo.</p>
+<div class="legend"><span><i class="c-fin"></i>Finalizado</span><span><i class="c-and"></i>Em andamento</span><span><i class="c-par"></i>Não iniciado / atrasado / sem status</span></div>
+<div data-draw="stages" data-source="stages" role="img" aria-label="Barras empilhadas com o andamento das 6 etapas">—</div>
+</section>
+
+<section class="card" id="sec-fac" data-embeddable>
+<h2>Por facilitador(a)</h2>
+<p class="hint">Situação das igrejas de cada facilitador(a), das mais pendentes para as menos.</p>
+<div class="legend"><span><i class="c-fin"></i>Concluída (6 etapas)</span><span><i class="c-and"></i>Em andamento</span><span><i class="c-par"></i>Parada / não iniciada</span></div>
+<div data-draw="fac" data-source="fac" role="img" aria-label="Barras empilhadas com a situação das igrejas por facilitador">—</div>
+</section>
+
+<section class="card" id="sec-gargalo" data-embeddable>
+<h2>Em qual etapa cada igreja parou</h2>
+<p class="hint">Primeira etapa ainda não finalizada das igrejas pendentes.</p>
+<div data-draw="gargalo" data-source="gargalo igrejas">—</div>
+</section>
+
+<section class="card" id="sec-tabela">
+<h2>Igrejas e etapas</h2>
+<p class="hint">Clique em uma observação para ler o texto completo.</p>
+<div class="filters">
+ <label>Mostrar <select class="dash-select" id="f_sit" aria-label="Mostrar"><option value="pend">Somente pendentes</option><option value="all">Todas as igrejas</option></select></label>
+ <label>Facilitador(a) <select class="dash-select" id="f_fac" data-draw="f_fac" data-source="fac" aria-label="Facilitador"></select></label>
+</div>
+<div class="wrap">
+<table data-source="igrejas" data-row-key="fcp">
+<thead><tr>
+<th data-field="fcp">FCP</th><th data-field="facilitador">Facilitador(a)</th>
+<th data-field="e1">1. Planejamento</th><th data-field="e2">2. Rascunho p/ liderança</th><th data-field="e3">3. Colaboradores</th><th data-field="e4">4. Reunião de pais</th><th data-field="e5">5. Crianças</th><th data-field="e6">6. Aprovação final</th>
+<th data-field="etapa_atual">Etapa atual</th><th data-field="pct">% etapas</th><th data-field="observacao">Observações</th>
+</tr></thead>
+<tbody data-draw="tabela"></tbody>
+</table>
+</div>
+<div class="foot" data-draw="tabela_n"></div>
+</section>
+<p class="foot">Os prazos da planilha não entraram na análise: várias datas estão em formatos inconsistentes (ex.: "12/03", "8-out", "10/13 e 22/2026"), o que impede calcular atrasos com segurança.</p>
+</div>
+
+<script>
+const __rows=[{"fcp": "BR0490", "facilitador": "Josiane V.", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Finalizado", "e5": "Finalizado", "e6": "Em andamento", "concluidas": "5", "pct": "83", "etapa_atual": "6. Aprovação final", "situacao": "Em andamento", "observacao": ""}, {"fcp": "BR0567", "facilitador": "Josiane V.", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Finalizado", "e5": "Finalizado", "e6": "Em andamento", "concluidas": "5", "pct": "83", "etapa_atual": "6. Aprovação final", "situacao": "Em andamento", "observacao": ""}, {"fcp": "BR0573", "facilitador": "Josiane V.", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Finalizado", "e5": "Finalizado", "e6": "Finalizado", "concluidas": "6", "pct": "100", "etapa_atual": "—", "situacao": "Concluída", "observacao": ""}, {"fcp": "BR0582", "facilitador": "Josiane V.", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Finalizado", "e5": "Finalizado", "e6": "Finalizado", "concluidas": "6", "pct": "100", "etapa_atual": "—", "situacao": "Concluída", "observacao": ""}, {"fcp": "BR0596", "facilitador": "Josiane V.", "e1": "Finalizado", "e2": "Em andamento", "e3": "Em andamento", "e4": "Em andamento", "e5": "Sem status", "e6": "Em andamento", "concluidas": "1", "pct": "17", "etapa_atual": "2. Rascunho p/ liderança", "situacao": "Em andamento", "observacao": ""}, {"fcp": "BR0609", "facilitador": "Josiane V.", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Finalizado", "e5": "Finalizado", "e6": "Finalizado", "concluidas": "6", "pct": "100", "etapa_atual": "—", "situacao": "Concluída", "observacao": ""}, {"fcp": "BR0615", "facilitador": "Josiane V.", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Finalizado", "e5": "Finalizado", "e6": "Finalizado", "concluidas": "6", "pct": "100", "etapa_atual": "—", "situacao": "Concluída", "observacao": ""}, {"fcp": "BR0681", "facilitador": "Josiane V.", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Finalizado", "e5": "Em andamento", "e6": "Em andamento", "concluidas": "4", "pct": "67", "etapa_atual": "5. Apresentação a crianças", "situacao": "Em andamento", "observacao": ""}, {"fcp": "BR0553", "facilitador": "Fernanda", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Finalizado", "e5": "Finalizado", "e6": "Finalizado", "concluidas": "6", "pct": "100", "etapa_atual": "—", "situacao": "Concluída", "observacao": "A Igreja concluiu o processo."}, {"fcp": "BR0570", "facilitador": "Fernanda", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Finalizado", "e5": "Finalizado", "e6": "Finalizado", "concluidas": "6", "pct": "100", "etapa_atual": "—", "situacao": "Concluída", "observacao": "A Igreja concluiu o processo."}, {"fcp": "BR0572", "facilitador": "Fernanda", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Finalizado", "e5": "Finalizado", "e6": "Não iniciado", "concluidas": "5", "pct": "83", "etapa_atual": "6. Aprovação final", "situacao": "Em andamento", "observacao": "Falta a revisão final do documento - verificar lugar seguro"}, {"fcp": "BR0592", "facilitador": "Fernanda", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Finalizado", "e5": "Finalizado", "e6": "Finalizado", "concluidas": "6", "pct": "100", "etapa_atual": "—", "situacao": "Concluída", "observacao": "A Igreja concluiu o processo."}, {"fcp": "BR0605", "facilitador": "Fernanda", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Finalizado", "e5": "Finalizado", "e6": "Finalizado", "concluidas": "6", "pct": "100", "etapa_atual": "—", "situacao": "Concluída", "observacao": "A Igreja concluiu o processo."}, {"fcp": "BR0622", "facilitador": "Fernanda", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Finalizado", "e5": "Finalizado", "e6": "Finalizado", "concluidas": "6", "pct": "100", "etapa_atual": "—", "situacao": "Concluída", "observacao": "A Igreja concluiu o processo."}, {"fcp": "BR0623", "facilitador": "Fernanda", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Finalizado", "e5": "Finalizado", "e6": "Finalizado", "concluidas": "6", "pct": "100", "etapa_atual": "—", "situacao": "Concluída", "observacao": "A Igreja concluiu o processo."}, {"fcp": "BR0635", "facilitador": "Fernanda", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Finalizado", "e5": "Finalizado", "e6": "Finalizado", "concluidas": "6", "pct": "100", "etapa_atual": "—", "situacao": "Concluída", "observacao": "A Igreja concluiu o processo."}, {"fcp": "BR0679", "facilitador": "Fernanda", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Finalizado", "e5": "Finalizado", "e6": "Finalizado", "concluidas": "6", "pct": "100", "etapa_atual": "—", "situacao": "Concluída", "observacao": "A Igreja concluiu o processo."}, {"fcp": "BR0436", "facilitador": "Marcela", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Finalizado", "e5": "Finalizado", "e6": "Finalizado", "concluidas": "6", "pct": "100", "etapa_atual": "—", "situacao": "Concluída", "observacao": "14/12: Finalizado. VF. da política local entregue."}, {"fcp": "BR0587", "facilitador": "Marcela", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Finalizado", "e5": "Finalizado", "e6": "Finalizado", "concluidas": "6", "pct": "100", "etapa_atual": "—", "situacao": "Concluída", "observacao": "03/11:  As etapas nas datas de hoje não será finalizadas e dependem do documento final para continuidade. Por isso o status em andamento. 14/12: Finalizado. VF. da política local entregue."}, {"fcp": "BR0443", "facilitador": "Marcela", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Finalizado", "e5": "Finalizado", "e6": "Em andamento", "concluidas": "5", "pct": "83", "etapa_atual": "6. Aprovação final", "situacao": "Em andamento", "observacao": "27/10: Confirmada a transferência da apresentação a colaboradores e voluntários para 29/10. Replanejamento de novas datas para as próximas etapas será feito e comparitlhado na próxima semana."}, {"fcp": "BR0333", "facilitador": "Marcela", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Finalizado", "e5": "Finalizado", "e6": "Finalizado", "concluidas": "6", "pct": "100", "etapa_atual": "—", "situacao": "Concluída", "observacao": "14/12: Finalizado. VF. da política local entregue."}, {"fcp": "BR0461", "facilitador": "Marcela", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Em andamento", "e5": "Em andamento", "e6": "Em andamento", "concluidas": "3", "pct": "50", "etapa_atual": "4. Reunião de pais", "situacao": "Em andamento", "observacao": "28/10: Confirmada alteração de 02 datas: apresentações a colaboradores/voluntários e Pais respectivamente para 28/10 e 11/11.  19/11: Informou novas datas  Pais 24/11 e Crianças 27/11."}, {"fcp": "BR0183", "facilitador": "Marcela", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Finalizado", "e5": "Finalizado", "e6": "Finalizado", "concluidas": "6", "pct": "100", "etapa_atual": "—", "situacao": "Concluída", "observacao": "30/11: Informou Juan apresentações aos beneficiários diretos irão de 30/11 a 05/12. 14/12: Finalizado. VF. da política local entregue. Pendentes dos anexos."}, {"fcp": "BR0343", "facilitador": "Marcela", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Finalizado", "e5": "Finalizado", "e6": "Finalizado", "concluidas": "6", "pct": "100", "etapa_atual": "—", "situacao": "Concluída", "observacao": "14/12: Finalizado. VF. da política local entregue."}, {"fcp": "BR0403", "facilitador": "Marcela", "e1": "Finalizado", "e2": "Não iniciado", "e3": "Não iniciado", "e4": "Não iniciado", "e5": "Não iniciado", "e6": "Não iniciado", "concluidas": "1", "pct": "17", "etapa_atual": "2. Rascunho p/ liderança", "situacao": "Parada / não iniciada", "observacao": "28/09: S/participação encontro presencial 24Set.  29/09: Ñ interage no chat WhatsApp. 30/09: ñ socializou planejamento; exceto data entrega pela PF. 27/11: Segundo Elisiane havia uma informação entre os PFs para que a política existente fosse atualizada e apresentada no tempo apontado pelo Instituto Solidare, cuja liderança ficou ausente por vários meses e isso afetou o processo desde a 2ª Etapa, entre abril e junho,  período em que a política existente foi revisada/apresentada por alguns colaboradores."}, {"fcp": "BR0442", "facilitador": "Marcela", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Em andamento", "e5": "Em andamento", "e6": "Em andamento", "concluidas": "3", "pct": "50", "etapa_atual": "4. Reunião de pais", "situacao": "Em andamento", "observacao": "27/11: Ismaeli respondeu a ligação de áudio. Estão em processo de sucessão pastoral razão do atraso no envio de fotos e infos. Mas garante que dia 30/11 enviará."}, {"fcp": "BR0445", "facilitador": "Marcela", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Finalizado", "e5": "Finalizado", "e6": "Em andamento", "concluidas": "5", "pct": "83", "etapa_atual": "6. Aprovação final", "situacao": "Em andamento", "observacao": "05/11: Apresentação a colaboradores e voluntários aconteceu em 14/10. As duas apresentações seguintes ocorrerão em 05 e 06/11."}, {"fcp": "BR0593", "facilitador": "Marcela", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Finalizado", "e5": "Finalizado", "e6": "Finalizado", "concluidas": "6", "pct": "100", "etapa_atual": "—", "situacao": "Concluída", "observacao": "03/11: Finalizado. VF. da política local  entregue"}, {"fcp": "BR0125", "facilitador": "Roberta", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Finalizado", "e5": "Finalizado", "e6": "Finalizado", "concluidas": "6", "pct": "100", "etapa_atual": "—", "situacao": "Concluída", "observacao": "30/11: Finalizado. V.F, da política  local entregue"}, {"fcp": "BR0214", "facilitador": "Roberta", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Finalizado", "e5": "Finalizado", "e6": "Finalizado", "concluidas": "6", "pct": "100", "etapa_atual": "—", "situacao": "Concluída", "observacao": "25/09: A organização parceira desse BR já tem política, e realizada durante a 2ª rodada. Confirmar se houve apresentação aos pais e beneficiários no mesmo período.  16/10: PF confirmou encerramento dele para novembro. Não mais monitorar as apresentações ao público final."}, {"fcp": "BR0407", "facilitador": "Roberta", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Em andamento", "e5": "Em andamento", "e6": "Em andamento", "concluidas": "3", "pct": "50", "etapa_atual": "4. Reunião de pais", "situacao": "Em andamento", "observacao": "09/11: Informaram que as apresentações estão sendo em grupos, por isso ainda não concluiram conforme planejamento inicial."}, {"fcp": "BR0653", "facilitador": "Roberta", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Finalizado", "e5": "Finalizado", "e6": "Em andamento", "concluidas": "5", "pct": "83", "etapa_atual": "6. Aprovação final", "situacao": "Em andamento", "observacao": "27/10: Confirmado 10/11 para nova apresentação aos pais e  crianças c/grupo menor, pois o anterior teve muitos participantes, mas não houve um diálogo de qualidade."}, {"fcp": "BR0654", "facilitador": "Roberta", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Finalizado", "e5": "Finalizado", "e6": "Finalizado", "concluidas": "6", "pct": "100", "etapa_atual": "—", "situacao": "Concluída", "observacao": "30/10: informaram que a apresentação a colaboradore e voluntários foi adiada para 04/11/2026 10/12: Finalizado. VF. da política local entregue"}, {"fcp": "BR0655", "facilitador": "Roberta", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Finalizado", "e5": "Finalizado", "e6": "Finalizado", "concluidas": "6", "pct": "100", "etapa_atual": "—", "situacao": "Concluída", "observacao": "16/10: Apresentação do rascunho a liderança reagendado para 15 e 22/10/26. 04/12: Finalizado. V.F. da política local entregue."}, {"fcp": "BR0656", "facilitador": "Roberta", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Finalizado", "e5": "Finalizado", "e6": "Em andamento", "concluidas": "5", "pct": "83", "etapa_atual": "6. Aprovação final", "situacao": "Em andamento", "observacao": ""}, {"fcp": "BR0470", "facilitador": "Alinne", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Finalizado", "e5": "Em andamento", "e6": "Em andamento", "concluidas": "4", "pct": "67", "etapa_atual": "5. Apresentação a crianças", "situacao": "Em andamento", "observacao": ""}, {"fcp": "BR0471", "facilitador": "Alinne", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Finalizado", "e5": "Em andamento", "e6": "Finalizado", "concluidas": "5", "pct": "83", "etapa_atual": "5. Apresentação a crianças", "situacao": "Em andamento", "observacao": ""}, {"fcp": "BR0492", "facilitador": "Alinne", "e1": "Finalizado", "e2": "Finalizado", "e3": "Em andamento", "e4": "Finalizado", "e5": "Em andamento", "e6": "Em andamento", "concluidas": "3", "pct": "50", "etapa_atual": "3. Apresentação a colaboradores", "situacao": "Em andamento", "observacao": ""}, {"fcp": "BR0496", "facilitador": "Alinne", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Em andamento", "e5": "Finalizado", "e6": "Finalizado", "concluidas": "5", "pct": "83", "etapa_atual": "4. Reunião de pais", "situacao": "Em andamento", "observacao": ""}, {"fcp": "BR0504", "facilitador": "Alinne", "e1": "Finalizado", "e2": "Em andamento", "e3": "Em andamento", "e4": "Em andamento", "e5": "Em andamento", "e6": "Em andamento", "concluidas": "1", "pct": "17", "etapa_atual": "2. Rascunho p/ liderança", "situacao": "Em andamento", "observacao": ""}, {"fcp": "BR0532", "facilitador": "Alinne", "e1": "Finalizado", "e2": "Em andamento", "e3": "Em andamento", "e4": "Em andamento", "e5": "Em andamento", "e6": "Em andamento", "concluidas": "1", "pct": "17", "etapa_atual": "2. Rascunho p/ liderança", "situacao": "Em andamento", "observacao": ""}, {"fcp": "BR0478", "facilitador": "Alinne", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Em andamento", "e5": "Em andamento", "e6": "Em andamento", "concluidas": "3", "pct": "50", "etapa_atual": "4. Reunião de pais", "situacao": "Em andamento", "observacao": ""}, {"fcp": "BR0523", "facilitador": "Eutimídio", "e1": "Finalizado", "e2": "Em andamento", "e3": "Em andamento", "e4": "Em andamento", "e5": "Em andamento", "e6": "Em andamento", "concluidas": "1", "pct": "17", "etapa_atual": "2. Rascunho p/ liderança", "situacao": "Em andamento", "observacao": ""}, {"fcp": "BR0647", "facilitador": "Eutimídio", "e1": "Finalizado", "e2": "Em andamento", "e3": "Em andamento", "e4": "Em andamento", "e5": "Em andamento", "e6": "Em andamento", "concluidas": "1", "pct": "17", "etapa_atual": "2. Rascunho p/ liderança", "situacao": "Em andamento", "observacao": ""}, {"fcp": "BR0538", "facilitador": "Eutimídio", "e1": "Finalizado", "e2": "Finalizado", "e3": "Em andamento", "e4": "Em andamento", "e5": "Em andamento", "e6": "Finalizado", "concluidas": "3", "pct": "50", "etapa_atual": "3. Apresentação a colaboradores", "situacao": "Em andamento", "observacao": ""}, {"fcp": "BR0521", "facilitador": "Eutimídio", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Finalizado", "e5": "Finalizado", "e6": "Finalizado", "concluidas": "6", "pct": "100", "etapa_atual": "—", "situacao": "Concluída", "observacao": ""}, {"fcp": "BR0659", "facilitador": "Eutimídio", "e1": "Finalizado", "e2": "Em andamento", "e3": "Em andamento", "e4": "Em andamento", "e5": "Em andamento", "e6": "Em andamento", "concluidas": "1", "pct": "17", "etapa_atual": "2. Rascunho p/ liderança", "situacao": "Em andamento", "observacao": ""}, {"fcp": "BR0676", "facilitador": "Eutimídio", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Finalizado", "e5": "Finalizado", "e6": "Finalizado", "concluidas": "6", "pct": "100", "etapa_atual": "—", "situacao": "Concluída", "observacao": ""}, {"fcp": "BR0519", "facilitador": "Bruno", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Finalizado", "e5": "Finalizado", "e6": "Finalizado", "concluidas": "6", "pct": "100", "etapa_atual": "—", "situacao": "Concluída", "observacao": ""}, {"fcp": "BR0524", "facilitador": "Bruno", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Finalizado", "e5": "Finalizado", "e6": "Finalizado", "concluidas": "6", "pct": "100", "etapa_atual": "—", "situacao": "Concluída", "observacao": ""}, {"fcp": "BR0673", "facilitador": "Bruno", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Finalizado", "e5": "Finalizado", "e6": "Finalizado", "concluidas": "6", "pct": "100", "etapa_atual": "—", "situacao": "Concluída", "observacao": ""}, {"fcp": "BR0674", "facilitador": "Bruno", "e1": "Finalizado", "e2": "Em andamento", "e3": "Em andamento", "e4": "Em andamento", "e5": "Em andamento", "e6": "Em andamento", "concluidas": "1", "pct": "17", "etapa_atual": "2. Rascunho p/ liderança", "situacao": "Em andamento", "observacao": ""}, {"fcp": "BR0675", "facilitador": "Bruno", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Finalizado", "e5": "Finalizado", "e6": "Finalizado", "concluidas": "6", "pct": "100", "etapa_atual": "—", "situacao": "Concluída", "observacao": ""}, {"fcp": "BR0678", "facilitador": "Bruno", "e1": "Finalizado", "e2": "Em andamento", "e3": "Em andamento", "e4": "Em andamento", "e5": "Em andamento", "e6": "Em andamento", "concluidas": "1", "pct": "17", "etapa_atual": "2. Rascunho p/ liderança", "situacao": "Em andamento", "observacao": ""}, {"fcp": "BR0507", "facilitador": "Adriana", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Finalizado", "e5": "Finalizado", "e6": "Finalizado", "concluidas": "6", "pct": "100", "etapa_atual": "—", "situacao": "Concluída", "observacao": ""}, {"fcp": "BR0508", "facilitador": "Adriana", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Finalizado", "e5": "Finalizado", "e6": "Finalizado", "concluidas": "6", "pct": "100", "etapa_atual": "—", "situacao": "Concluída", "observacao": ""}, {"fcp": "BR0510", "facilitador": "Adriana", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Finalizado", "e5": "Finalizado", "e6": "Finalizado", "concluidas": "6", "pct": "100", "etapa_atual": "—", "situacao": "Concluída", "observacao": ""}, {"fcp": "BR0602", "facilitador": "Adriana", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Finalizado", "e5": "Finalizado", "e6": "Finalizado", "concluidas": "6", "pct": "100", "etapa_atual": "—", "situacao": "Concluída", "observacao": ""}, {"fcp": "BR0660", "facilitador": "Adriana", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Finalizado", "e5": "Finalizado", "e6": "Finalizado", "concluidas": "6", "pct": "100", "etapa_atual": "—", "situacao": "Concluída", "observacao": ""}, {"fcp": "BR0669", "facilitador": "Adriana", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Finalizado", "e5": "Finalizado", "e6": "Finalizado", "concluidas": "6", "pct": "100", "etapa_atual": "—", "situacao": "Concluída", "observacao": ""}, {"fcp": "BR0671", "facilitador": "Adriana", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Finalizado", "e5": "Finalizado", "e6": "Finalizado", "concluidas": "6", "pct": "100", "etapa_atual": "—", "situacao": "Concluída", "observacao": "Fianalizado"}, {"fcp": "BR0663", "facilitador": "Adriana", "e1": "Finalizado", "e2": "Finalizado", "e3": "Finalizado", "e4": "Finalizado", "e5": "Finalizado", "e6": "Finalizado", "concluidas": "6", "pct": "100", "etapa_atual": "—", "situacao": "Concluída", "observacao": ""}];
+const dash=(function(){
+ const orig=__rows,raw={igrejas:__rows},calcs={},cache={},draws={};
+ function get(id){if(raw[id])return raw[id];if(!cache[id]&&calcs[id])cache[id]=calcs[id].fn(...calcs[id].inputs.map(get));return cache[id]}
+ function run(name){const f=draws[name];if(!f)return;document.querySelectorAll('[data-draw="'+name+'"]').forEach(el=>{try{f(el)}catch(e){console.error(name,e)}})}
+ return {
+  calc(id,o){calcs[id]=o},
+  setData(rows){raw.igrejas=rows;for(const k in cache)delete cache[k];Object.keys(draws).forEach(run)},
+  resetData(){this.setData(orig)},
+  data(id){const d=get(id);return {status:'ok',data:d}},
+  draw(name,fn){if(fn){draws[name]=fn;if(document.readyState!=='loading')run(name);else document.addEventListener('DOMContentLoaded',()=>run(name))}else run(name)}
+ };
+})();
+</script>
+<script>
+const ET=['1. Planejamento dos encontros','2. Rascunho para a liderança','3. Apresentação a colaboradores','4. Reunião de pais','5. Apresentação às crianças','6. Aprovação final'];
+const n=(x)=>+x||0;
+dash.calc('kpis',{inputs:['igrejas'],title:'Indicadores gerais',description:'Totais por situação e média de etapas concluídas',fn:(igrejas)=>{
+ const t=igrejas.length,c=igrejas.filter(r=>r.situacao==='Concluída').length,a=igrejas.filter(r=>r.situacao==='Em andamento').length,p=igrejas.filter(r=>r.situacao==='Parada / não iniciada').length;
+ const m=t?igrejas.reduce((s,r)=>s+n(r.concluidas),0)/(t*6)*100:0;
+ return [{total:t,concluidas:c,andamento:a,parada:p,pct_concl:t?Math.round(c/t*100):0,pct_and:t?Math.round(a/t*100):0,media_pct:Math.round(m)}];
+}});
+dash.calc('stages',{inputs:['igrejas'],title:'Andamento por etapa',description:'Contagem de igrejas por status em cada etapa',fn:(igrejas)=>{
+ const t=igrejas.length;
+ return ['e1','e2','e3','e4','e5','e6'].map((k,i)=>{
+  const f=igrejas.filter(r=>r[k]==='Finalizado').length,a=igrejas.filter(r=>r[k]==='Em andamento').length;
+  return {etapa:['1. Planejamento dos encontros','2. Rascunho para a liderança','3. Apresentação a colaboradores','4. Reunião de pais','5. Apresentação às crianças','6. Aprovação final'][i],finalizado:f,andamento:a,nao_iniciado:t-f-a,pct_fin:t?Math.round(f/t*100):0};
+ });
+}});
+dash.calc('fac',{inputs:['igrejas'],title:'Situação por facilitador(a)',description:'Igrejas por situação e % concluído, por facilitador(a)',fn:(igrejas)=>{
+ const g={};igrejas.forEach(r=>{(g[r.facilitador]=g[r.facilitador]||[]).push(r)});
+ return Object.keys(g).map(k=>{const x=g[k],c=x.filter(r=>r.situacao==='Concluída').length,a=x.filter(r=>r.situacao==='Em andamento').length,p=x.filter(r=>r.situacao==='Parada / não iniciada').length;
+  return {facilitador:k,total:x.length,concluidas:c,andamento:a,parada:p,pendentes:x.length-c,pct_concl:Math.round(c/x.length*100)};
+ }).sort((a,b)=>b.pendentes-a.pendentes||a.pct_concl-b.pct_concl||a.facilitador.localeCompare(b.facilitador));
+}});
+dash.calc('gargalo',{inputs:['igrejas'],title:'Etapa em que as pendentes pararam',description:'Primeira etapa não finalizada das igrejas ainda não concluídas',fn:(igrejas)=>{
+ const g={};igrejas.filter(r=>r.situacao!=='Concluída').forEach(r=>{(g[r.etapa_atual]=g[r.etapa_atual]||[]).push(r.fcp)});
+ return Object.keys(g).map(k=>({etapa_atual:k,ordem:parseInt(k,10)||0,n:g[k].length,fcps:g[k].join(',')})).sort((a,b)=>b.n-a.n||a.ordem-b.ordem);
+}});
+
+function ok(id){const d=dash.data(id);return d.status==='ok'&&d.data&&d.data.length?d.data:null}
+function mk(tag,cls,text,src,field,where){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;if(src){e.setAttribute('data-source',src);if(field)e.setAttribute('data-field',field);if(where)e.setAttribute('data-where',where)}return e}
+function enc(s){return String(s).replace(/%/g,'%25').replace(/&/g,'%26').replace(/=/g,'%3D')}
+function simple(name,id,field,suffix){dash.draw(name,(el)=>{const d=ok(id);el.textContent=d?String(d[0][field])+(suffix||''):'—'})}
+[['k_conc','kpis','concluidas'],['k_tot','kpis','total'],['k_pct','kpis','pct_concl'],['k_and','kpis','andamento'],['k_par','kpis','parada'],['t_tot','kpis','total'],['t_conc','kpis','concluidas'],['t_conc_p','kpis','pct_concl'],['t_and','kpis','andamento'],['t_and_p','kpis','pct_and'],['t_par','kpis','parada'],['t_med','kpis','media_pct'],['top_etapa','gargalo','etapa_atual'],['top_fac','fac','facilitador'],['top_fac_n','fac','pendentes'],['top_fac_t','fac','total']].forEach(a=>simple(a[0],a[1],a[2]));
+
+function barRow(label,where,idsrc,key,segs,pct,pctField,counts){
+ const row=mk('div','brow');
+ row.appendChild(mk('div','nm',label));
+ const tr=mk('div','track');tr.setAttribute('aria-hidden','true');
+ segs.forEach(s=>{const sp=document.createElement('span');sp.className=s.c;sp.style.width=s.w+'%';tr.appendChild(sp)});
+ row.appendChild(tr);
+ row.appendChild(mk('div','pc',pct+'%',idsrc,pctField,where));
+ const ct=mk('div','ct');
+ counts.forEach((c,i)=>{if(i)ct.appendChild(document.createTextNode(' · '));const b=mk('b',null,c.v,idsrc,c.f,where);ct.appendChild(b);ct.appendChild(document.createTextNode(' '+c.t))});
+ row.appendChild(ct);return row;
+}
+dash.draw('stages',(el)=>{
+ const d=ok('stages');if(!d){el.textContent='—';return}
+ const t=(+dash.data('kpis').data?.[0]?.total)||d[0].finalizado+d[0].andamento+d[0].nao_iniciado;
+ el.replaceChildren(...d.map(r=>{const w='etapa='+enc(r.etapa);
+  return barRow(r.etapa,w,'stages','etapa',[{c:'c-fin',w:r.finalizado/t*100},{c:'c-and',w:r.andamento/t*100},{c:'c-par',w:r.nao_iniciado/t*100}],r.pct_fin,'pct_fin',[{v:r.finalizado,f:'finalizado',t:'finalizadas'},{v:r.andamento,f:'andamento',t:'em andamento'},{v:r.nao_iniciado,f:'nao_iniciado',t:'não iniciadas/atrasadas/sem status'}])}));
+});
+dash.draw('fac',(el)=>{
+ const d=ok('fac');if(!d){el.textContent='—';return}
+ el.replaceChildren(...d.map(r=>{const w='facilitador='+enc(r.facilitador);
+  return barRow(r.facilitador+' ('+r.total+' igrejas)',w,'fac','facilitador',[{c:'c-fin',w:r.concluidas/r.total*100},{c:'c-and',w:r.andamento/r.total*100},{c:'c-par',w:r.parada/r.total*100}],r.pct_concl,'pct_concl',[{v:r.concluidas,f:'concluidas',t:'concluídas'},{v:r.andamento,f:'andamento',t:'em andamento'},{v:r.parada,f:'parada',t:'paradas'}])}));
+});
+dash.draw('gargalo',(el)=>{
+ const d=ok('gargalo');if(!d){el.textContent='—';return}
+ const d2=d.slice().sort((a,b)=>a.ordem-b.ordem);
+ el.replaceChildren(...d2.map(r=>{
+  const s=mk('div','stg');const h=mk('div','hd');h.appendChild(document.createTextNode(r.etapa_atual+' — '));
+  h.appendChild(mk('b',null,r.n,'gargalo','n','etapa_atual='+enc(r.etapa_atual)));h.appendChild(document.createTextNode(r.n==1?' igreja':' igrejas'));
+  const c=mk('div','chips');String(r.fcps).split(',').forEach(f=>c.appendChild(mk('span','chip',f,'igrejas','fcp','fcp='+enc(f))));
+  s.appendChild(h);s.appendChild(c);return s}));
+});
+dash.draw('f_fac',(sel)=>{
+ const d=ok('fac');if(!d)return;
+ const cur=window.ppFac||'';
+ sel.replaceChildren(new Option('Todos',''),...d.map(r=>new Option(r.facilitador,r.facilitador)));
+ sel.value=cur;
+ sel.onchange=()=>{window.ppFac=sel.value;dash.draw('tabela');dash.draw('tabela_n')};
+ const s2=document.getElementById('f_sit');if(s2)s2.onchange=()=>{window.ppSit=s2.value;dash.draw('tabela');dash.draw('tabela_n')};
+});
+function rowsSel(){const d=ok('igrejas');if(!d)return null;
+ const sit=window.ppSit||'pend',f=window.ppFac||'';
+ return d.filter(r=>(sit==='all'||r.situacao!=='Concluída')&&(!f||r.facilitador===f)).sort((a,b)=>n(a.concluidas)-n(b.concluidas)||a.fcp.localeCompare(b.fcp))}
+const cls={'Finalizado':'s-fin','Em andamento':'s-and'};
+dash.draw('tabela',(tb)=>{
+ const r=rowsSel();if(!r){tb.replaceChildren();return}
+ tb.replaceChildren(...r.map(x=>{
+  const tr=document.createElement('tr');tr.setAttribute('data-key',enc(x.fcp));
+  const cell=(t,c)=>{const td=document.createElement('td');td.textContent=t==null?'':t;if(c)td.className=c;return td};
+  tr.appendChild(cell(x.fcp));tr.appendChild(cell(x.facilitador));
+  ['e1','e2','e3','e4','e5','e6'].forEach(k=>tr.appendChild(cell(x[k],'st '+(cls[x[k]]||'s-nao'))));
+  tr.appendChild(cell(x.etapa_atual));tr.appendChild(cell(x.pct));
+  const o=cell(x.observacao,'obs clamp');o.onclick=()=>o.classList.toggle('clamp');tr.appendChild(o);
+  return tr}));
+});
+dash.draw('tabela_n',(el)=>{const r=rowsSel();el.textContent=r?r.length+' igreja(s) na lista':''});
+</script>
+<script>window.__baseInfo=document.getElementById("base_info").textContent;</script>
+<script>(function(){
+const NAMES=['Planejamento dos encontros','Rascunho p/ liderança','Apresentação a colaboradores','Reunião de pais','Apresentação a crianças','Aprovação final'];
+async function inflateRaw(u8){const ds=new DecompressionStream('deflate-raw');const w=ds.writable.getWriter();w.write(u8);w.close();return new Uint8Array(await new Response(ds.readable).arrayBuffer())}
+async function unzip(buf){
+ const dv=new DataView(buf),u8=new Uint8Array(buf),td=new TextDecoder();let e=-1;
+ for(let i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-65557);i--){if(dv.getUint32(i,true)===0x06054b50){e=i;break}}
+ if(e<0)throw new Error('O arquivo não é um .xlsx válido.');
+ const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const files={};
+ for(let k=0;k<n;k++){if(dv.getUint32(p,true)!==0x02014b50)break;
+  const method=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),el=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
+  files[td.decode(u8.subarray(p+46,p+46+nl))]={method,cs,lo};p+=46+nl+el+cl}
+ return async function(name){const f=files[name];if(!f)return null;
+  const lnl=dv.getUint16(f.lo+26,true),lel=dv.getUint16(f.lo+28,true),s=f.lo+30+lnl+lel,data=u8.subarray(s,s+f.cs);
+  return td.decode(f.method===0?data:await inflateRaw(data))}
+}
+function colIdx(ref){const m=/^([A-Z]+)(\d+)$/.exec(ref);let c=0;for(const ch of m[1])c=c*26+ch.charCodeAt(0)-64;return [c-1,+m[2]-1]}
+function txt(el){return [...el.getElementsByTagName('t')].map(t=>t.textContent).join('')}
+async function readSheets(buf){
+ const read=await unzip(buf),dp=new DOMParser(),X=s=>dp.parseFromString(s,'application/xml');
+ const wbx=await read('xl/workbook.xml');if(!wbx)throw new Error('O arquivo não é um .xlsx válido.');
+ const wb=X(wbx),rels=X(await read('xl/_rels/workbook.xml.rels')),relMap={};
+ [...rels.getElementsByTagName('Relationship')].forEach(r=>relMap[r.getAttribute('Id')]=r.getAttribute('Target'));
+ const ssx=await read('xl/sharedStrings.xml');
+ const ss=ssx?[...X(ssx).getElementsByTagName('si')].map(txt):[];
+ const out=[];
+ for(const s of wb.getElementsByTagName('sheet')){
+  let t=relMap[s.getAttribute('r:id')];if(!t)continue;
+  const path=t.startsWith('/')?t.slice(1):'xl/'+t;const sx=await read(path);if(!sx)continue;
+  const grid=[];
+  for(const c of X(sx).getElementsByTagName('c')){
+   const [ci,ri]=colIdx(c.getAttribute('r'));const ty=c.getAttribute('t');let v=null;
+   if(ty==='inlineStr')v=txt(c);else{const ve=c.getElementsByTagName('v')[0];if(ve){v=ve.textContent;if(ty==='s')v=ss[+v]}}
+   if(v!==null&&v!==''){(grid[ri]=grid[ri]||[])[ci]=v}
+  }
+  out.push({name:s.getAttribute('name'),grid});
+ }
+ return out;
+}
+const norm={'finalizado':'Finalizado','fianalizado':'Finalizado','em andamento':'Em andamento','não iniciado':'Não iniciado','nao iniciado':'Não iniciado','atrasado':'Atrasado'};
+const low=s=>String(s==null?'':s).trim().toLowerCase();
+function titleCase(s){return String(s||'').trim().split(/\s+/).map(w=>w?w[0].toUpperCase()+w.slice(1).toLowerCase():w).join(' ')}
+function build(sheets){
+ const ordered=sheets.slice().sort((a,b)=>(low(b.name)==='report')-(low(a.name)==='report'));
+ for(const sh of ordered){
+  const hi=sh.grid.findIndex(r=>r&&low(r[0])==='fcps');if(hi<0)continue;
+  const h=sh.grid[hi];
+  let stageCols=[];let obsCol=-1;
+  for(let c=2;c<h.length;c++){const t=low(h[c]);if(!t)continue;if(t.startsWith('observa')){obsCol=c;break}if(t!=='prazo')stageCols.push(c)}
+  if(stageCols.length!==6){stageCols=[2,4,6,8,10,12];obsCol=14}
+  const rows=[];
+  for(let r=hi+1;r<sh.grid.length;r++){const x=sh.grid[r];if(!x||!x[0])continue;
+   const st=stageCols.map(c=>x[c]?(norm[low(x[c])]||'Sem status'):'Sem status');
+   let obs=String(x[obsCol]||'').replace(/\s*\n\s*/g,' ').trim();if(low(obs)==='finalizado')obs='';
+   const fin=st.filter(s=>s==='Finalizado').length,nx=st.findIndex(s=>s!=='Finalizado');
+   const sit=fin===6?'Concluída':st.slice(1).every(s=>s==='Não iniciado'||s==='Sem status')?'Parada / não iniciada':'Em andamento';
+   const o={fcp:String(x[0]).trim(),facilitador:titleCase(x[1])};
+   st.forEach((s,i)=>o['e'+(i+1)]=s);
+   Object.assign(o,{concluidas:fin,pct:Math.round(fin/6*100),etapa_atual:nx<0?'—':(nx+1)+'. '+NAMES[nx],situacao:sit,observacao:obs});
+   rows.push(o);
+  }
+  if(rows.length)return rows;
+ }
+ throw new Error('Não encontrei a tabela de acompanhamento (cabeçalho "FCPs" na coluna A). Use a mesma planilha de acompanhamento da rodada.');
+}
+const msg=document.getElementById('up_msg'),inp=document.getElementById('up_file'),btn=document.getElementById('up_btn'),rst=document.getElementById('up_reset');
+function say(t,err){if(!msg)return;msg.textContent=t;msg.className='upmsg'+(err?' err':'')}
+async function load(buf,name){
+ try{
+  const rows=build(await readSheets(buf));
+  window.ppFac='';dash.setData(rows);
+  const d=new Date(),p=x=>String(x).padStart(2,'0');
+  const bi=document.getElementById('base_info');if(bi)bi.textContent='Base carregada do arquivo "'+name+'" em '+p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear()+' às '+p(d.getHours())+':'+p(d.getMinutes())+'.';
+  say(rows.length+' igrejas carregadas de "'+name+'".');if(rst)rst.hidden=false;
+ }catch(e){say('Não foi possível ler a planilha: '+e.message,true)}
+}
+window.__loadBuffer=load;
+if(btn&&inp){
+ btn.onclick=()=>inp.click();
+ inp.onchange=async()=>{const f=inp.files[0];if(!f)return;say('Lendo "'+f.name+'"…');
+  if(!/\.xlsx$/i.test(f.name)){say('Envie um arquivo .xlsx (Excel).',true);inp.value='';return}
+  await load(await f.arrayBuffer(),f.name);inp.value=''};
+}
+if(rst)rst.onclick=()=>{window.ppFac='';dash.resetData();const bi=document.getElementById('base_info');if(bi)bi.textContent=window.__baseInfo;rst.hidden=true;say('Base original restaurada.')};
+})();
+</script>
+</body>
+</html>
