@@ -155,6 +155,10 @@ section.card{border-radius:20px}
 .fbar label.mopt{flex-direction:row;align-items:center;gap:12px;font-size:15px;color:var(--navy);font-weight:700}
 .fbar .mopt input{min-width:0;width:20px;height:20px;padding:0;border:0;background:none}
 .fbar .mopt .mr{font-weight:400}
+.active{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 0}
+.albl{font-size:13px;font-weight:700;color:var(--mut)}
+.achip{font:inherit;font-size:13px;font-weight:700;background:#dfe7fd;color:var(--navy);border:0;border-radius:999px;padding:5px 9px 5px 13px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.achip:hover{background:#c9d6fb}.achip .x{font-size:17px;line-height:1}
 </style>
 </head>
 <body>
@@ -195,8 +199,9 @@ section.card{border-radius:20px}
 <div id="m_fcp"></div>
 <button type="button" class="btn sec" id="f_clear"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 12H18M3 6H21M9 18H15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Limpar filtros</button>
 </div>
-<p class="hint">Facilitador(a) filtra a página inteira. Situação, etapa e FCP filtram a tabela. Nos menus você pode marcar mais de uma opção. Dica: clique nos cartões, barras e códigos para filtrar.</p>
+<p class="hint">Facilitador(a) e FCP filtram a página inteira. Situação e etapa pendente filtram a tabela. Nos menus você pode marcar mais de uma opção. Dica: clique nos cartões, barras e códigos para filtrar.</p>
 </div>
+<div class="active" id="active" hidden></div>
 <h2 id="h_attn" style="margin-top:14px"><span class="ic warn"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M11.9998 8.99999V13M11.9998 17H12.0098M10.6151 3.89171L2.39019 18.0983C1.93398 18.8863 1.70588 19.2803 1.73959 19.6037C1.769 19.8857 1.91677 20.142 2.14613 20.3088C2.40908 20.5 2.86435 20.5 3.77487 20.5H20.2246C21.1352 20.5 21.5904 20.5 21.8534 20.3088C22.0827 20.142 22.2305 19.8857 22.2599 19.6037C22.2936 19.2803 22.0655 18.8863 21.6093 18.0983L13.3844 3.89171C12.9299 3.10654 12.7026 2.71396 12.4061 2.58211C12.1474 2.4671 11.8521 2.4671 11.5935 2.58211C11.2969 2.71396 11.0696 3.10655 10.6151 3.89171Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Pontos de atenção</h2>
 <div class="attn" id="attn" aria-labelledby="h_attn"></div>
 
@@ -242,7 +247,8 @@ function h(tag,attrs,...kids){const e=document.createElement(tag);for(const k in
 const pct=(a,b)=>b?Math.round(a/b*100):0;
 const plural=(n,s,p)=>n+' '+(n===1?s:p);
 function go(id){const el=$(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
-function rowsFac(){return S.fac.size?ALL.filter(r=>S.fac.has(r.facilitador)):ALL}
+function rowsByFac(){return S.fac.size?ALL.filter(r=>S.fac.has(r.facilitador)):ALL}
+function rowsFac(){const b=rowsByFac();return S.fcp.size?b.filter(r=>S.fcp.has(r.fcp)):b}
 function facTxt(){return S.fac.size===1?[...S.fac][0]:S.fac.size+' facilitadores'}
 function stats(rows){const t=rows.length,c=rows.filter(r=>r.situacao==='Concluída').length,a=rows.filter(r=>r.situacao==='Em andamento').length,p=rows.filter(r=>r.situacao==='Parada / não iniciada').length;
  return{t,c,a,p,pc:pct(c,t),pa:pct(a,t),pp:pct(p,t),m:t?Math.round(rows.reduce((s,r)=>s+(+r.concluidas||0),0)/(t*6)*100):0}}
@@ -259,7 +265,7 @@ function msel(host,cfg){
  const list=h('div',{class:'mlist',role:'group','aria-label':cfg.label});
  const pop=h('div',{class:'mpop',id,hidden:true},search,h('div',{class:'mrow'},bAll,bClr),list);
  root.append(h('span',{class:'mlab'},cfg.label),trig,pop);
- let keys='';
+ let keys='',before='';
  const vis=()=>{const q=search.value.trim().toLowerCase();return cfg.options().filter(o=>!q||(o.l+' '+(o.r||'')).toLowerCase().includes(q))};
  function build(){
   const set=cfg.set(),v=vis();keys=v.map(o=>o.v).join('|');
@@ -276,8 +282,8 @@ function msel(host,cfg){
   const map={};opts.forEach(o=>map[o.v]=o);
   list.querySelectorAll('.mopt').forEach(r=>{const o=map[r.dataset.v];if(o){r.querySelector('input').checked=set.has(o.v);r.querySelector('.mc').textContent=o.c==null?'':o.c}});
  }
- function close(focus){if(pop.hidden)return;pop.hidden=true;trig.setAttribute('aria-expanded','false');if(focus)trig.focus()}
- function open(){MS.forEach(m=>m.close());search.value='';build();pop.hidden=false;trig.setAttribute('aria-expanded','true');search.focus()}
+ function close(focus){if(pop.hidden)return;pop.hidden=true;trig.setAttribute('aria-expanded','false');if(focus)trig.focus();if(cfg.onClose&&before!==[...cfg.set()].join('|'))cfg.onClose()}
+ function open(){MS.forEach(m=>m.close());before=[...cfg.set()].join('|');search.value='';build();pop.hidden=false;trig.setAttribute('aria-expanded','true');search.focus()}
  trig.onclick=()=>pop.hidden?open():close();
  search.oninput=build;
  bAll.onclick=()=>{const s=cfg.set();vis().forEach(o=>s.add(o.v));cfg.onChange()};
@@ -291,12 +297,12 @@ function renderBar(){
   options:()=>{const c={};ALL.forEach(r=>c[r.facilitador]=(c[r.facilitador]||0)+1);return Object.keys(c).sort((a,b)=>a.localeCompare(b)).map(k=>({v:k,l:k,c:c[k]}))}});
  msel('m_etapa',{label:'Etapa pendente',all:'Qualquer',searchPh:'Buscar etapa',set:()=>S.etapa,onChange:()=>renderAll(),
   options:()=>{const rows=rowsFac();return ET.map((n,i)=>({v:String(i+1),l:(i+1)+'. '+n,c:rows.filter(r=>r['e'+(i+1)]!=='Finalizado').length}))}});
- msel('m_fcp',{label:'FCP',all:'Todas',searchPh:'Buscar FCP (ex.: BR0403)',set:()=>S.fcp,onChange:()=>renderAll(),
-  options:()=>rowsFac().slice().sort((a,b)=>a.fcp.localeCompare(b.fcp)).map(r=>({v:r.fcp,l:r.fcp,r:r.facilitador,c:null}))});
+ msel('m_fcp',{label:'FCP',all:'Todas',searchPh:'Buscar FCP (ex.: BR0403)',set:()=>S.fcp,onChange:()=>{if(S.fcp.size)S.sit='all';renderAll()},onClose:()=>go('sec-tabela'),
+  options:()=>rowsByFac().slice().sort((a,b)=>a.fcp.localeCompare(b.fcp)).map(r=>({v:r.fcp,l:r.fcp,r:r.facilitador,c:null}))});
 }
 function syncBar(){
  const facs=new Set(ALL.map(r=>r.facilitador));[...S.fac].forEach(f=>{if(!facs.has(f))S.fac.delete(f)});
- const ok=new Set(rowsFac().map(r=>r.fcp));[...S.fcp].forEach(f=>{if(!ok.has(f))S.fcp.delete(f)});
+ const ok=new Set(rowsByFac().map(r=>r.fcp));[...S.fcp].forEach(f=>{if(!ok.has(f))S.fcp.delete(f)});
  $('f_sit').value=S.sit;MS.forEach(m=>m.refresh());
 }
 
@@ -310,7 +316,7 @@ function renderAttn(){
  if(top)items.push(h('button',{class:'ai',type:'button',onclick:()=>go('sec-gargalo')},'A etapa que mais concentra igrejas pendentes é ',h('b',null,top),' ('+plural(g[top],'igreja','igrejas')+').',h('span',{class:'go'},'Ver igrejas por etapa →')));
  const fin=rows.filter(r=>r.situacao!=='Concluída'&&String(r.etapa_atual).startsWith('6.')).length;
  if(fin)items.push(h('button',{class:'ai',type:'button',onclick:()=>{S.etapa=new Set(['6']);S.sit='pend';S.fcp=new Set();renderAll();go('sec-tabela')}},h('b',null,plural(fin,'igreja precisa','igrejas precisam')),' só da aprovação final (etapa 6) para concluir.',h('span',{class:'go'},'Ver na tabela →')));
- if(!S.fac.size){
+ if(!S.fac.size&&!S.fcp.size){
   const by={};ALL.forEach(r=>{(by[r.facilitador]=by[r.facilitador]||[]).push(r)});
   const arr=Object.keys(by).map(k=>({k,t:by[k].length,c:by[k].filter(r=>r.situacao==='Concluída').length}));
   const zero=arr.filter(a=>a.c===0&&a.t>0),mx=arr.slice().sort((a,b)=>(b.t-b.c)-(a.t-a.c)||a.k.localeCompare(b.k))[0];
@@ -329,12 +335,12 @@ function kpi(cls,label,mk,big,small,barPct,barCls,val){
 function renderKpis(){
  const s=stats(rowsFac());
  $('hz_pct').textContent=s.pc+'%';
- $('hz_t').textContent=S.fac.size?('das igrejas de '+facTxt()+' concluíram as 6 etapas'):'das igrejas concluíram as 6 etapas';
+ $('hz_t').textContent=S.fcp.size?'das igrejas selecionadas concluíram as 6 etapas':S.fac.size?('das igrejas de '+facTxt()+' concluíram as 6 etapas'):'das igrejas concluíram as 6 etapas';
  $('hz_cnt').textContent=s.c+' de '+s.t+' igrejas';
  $('hz_bar').style.width=s.pc+'%';
  $('hz_lg').textContent=s.c+' concluídas · '+s.a+' em andamento · '+s.p+' paradas';
  $('hz_n').textContent=s.t;
- $('hz_pill').textContent=S.fac.size?('igrejas de '+facTxt()):'igrejas acompanhadas';
+ $('hz_pill').textContent=S.fcp.size?'igrejas selecionadas':S.fac.size?('igrejas de '+facTxt()):'igrejas acompanhadas';
  $('hz_btn').onclick=()=>setSit('conc');
  const pend=s.a+s.p;
  $('kpis').replaceChildren(
@@ -405,7 +411,18 @@ function csvExport(){
  const blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='pilar_protecao_lista.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
-function renderAll(){syncBar();renderAttn();renderKpis();renderStages();renderFac();renderGargalo();renderTable()}
+const SITN={all:'Todas',conc:'Concluídas',and:'Em andamento',par:'Paradas / não iniciadas'};
+function renderActive(){
+ const mk=(label,fn)=>h('button',{type:'button',class:'achip','aria-label':'Remover filtro: '+label,onclick:fn},label,h('span',{class:'x','aria-hidden':'true'},'×'));
+ const c=[];
+ [...S.fac].forEach(f=>c.push(mk('Facilitador: '+f,()=>{S.fac.delete(f);renderAll()})));
+ if(S.fcp.size>6)c.push(mk('FCP: '+S.fcp.size+' selecionadas',()=>{S.fcp=new Set();renderAll()}));
+ else [...S.fcp].forEach(f=>c.push(mk('FCP: '+f,()=>{S.fcp.delete(f);renderAll()})));
+ [...S.etapa].forEach(n=>c.push(mk('Etapa pendente: '+n+'. '+ET[n-1],()=>{S.etapa.delete(n);renderAll()})));
+ if(S.sit!=='pend')c.push(mk('Situação: '+SITN[S.sit],()=>{S.sit='pend';renderAll()}));
+ const box=$('active');box.hidden=!c.length;box.replaceChildren(...(c.length?[h('span',{class:'albl'},'Filtros ativos:'),...c]:[]));
+}
+function renderAll(){syncBar();renderActive();renderAttn();renderKpis();renderStages();renderFac();renderGargalo();renderTable()}
 $('f_sit').onchange=e=>{S.sit=e.target.value;renderAll()};
 $('f_clear').onclick=()=>{S.fac=new Set();S.sit='pend';S.etapa=new Set();S.fcp=new Set();renderAll()};
 $('t_obs').onchange=e=>{S.obs=e.target.checked;renderTable()};
